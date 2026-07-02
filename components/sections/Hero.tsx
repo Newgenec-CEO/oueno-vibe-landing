@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
-import Image from "next/image";
 import { useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -67,26 +66,28 @@ export default function Hero() {
       </div>
 
       <motion.div
+        custom={0}
+        initial="hidden"
+        animate="visible"
+        variants={fadeUp}
+        className="fixed top-6 left-1/2 z-50 -translate-x-1/2 md:top-8"
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-label="OUENO"
+          className="logo-glow h-auto w-48 md:w-64 lg:w-72"
+        >
+          <source src="/assets/oueno-logo.webm" type="video/webm" />
+        </video>
+      </motion.div>
+
+      <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center"
       >
-        <motion.div
-          custom={0}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          className="mb-10"
-        >
-          <Image
-            src="/assets/oueno_logo.png"
-            alt="OUENO"
-            width={280}
-            height={120}
-            priority
-            className="logo-glow h-auto w-48 md:w-64 lg:w-72"
-          />
-        </motion.div>
-
         <motion.h1
           custom={1}
           initial="hidden"

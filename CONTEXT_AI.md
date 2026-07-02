@@ -41,3 +41,35 @@ Structured log of all project changes for AI context continuity.
 - `OUENO-Landing-Desc.md` — section structure & vibe
 - `DESIGN_SYSTEM.md` — colors, typography, motion principles
 - `ref-docs/ANALYSIS-old-oueno.md` — grain overlay, Lenis, architecture patterns
+
+---
+
+## 2026-07-02 — Logo replacement (PNG → WebM alpha)
+
+**What was done:**
+- Replaced static logo `oueno_logo.png` with animated alpha-channel video `oueno-logo.webm`
+- Pinned logo to top center of hero viewport (outside parallax content block)
+- Preserved sizing (`w-48 md:w-64 lg:w-72`), `logo-glow` effect and fade-up animation
+
+**Files modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `components/sections/Hero.tsx` | Modified | `Image` → `<video>`, positioned `absolute top-6` |
+| `CONTEXT_AI.md` | Modified | This log entry |
+
+**Asset used:**
+- `public/assets/oueno-logo.webm` (new, alpha channel)
+
+---
+
+## 2026-07-02 — Sticky logo on scroll
+
+**What was done:**
+- Changed logo positioning from `absolute` to `fixed` — logo stays at top center during entire landing scroll
+- Raised z-index to `z-50` so logo remains above all sections
+
+**Files modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `components/sections/Hero.tsx` | Modified | `absolute` → `fixed`, `z-20` → `z-50` |
+| `CONTEXT_AI.md` | Modified | This log entry |

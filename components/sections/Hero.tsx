@@ -1,9 +1,20 @@
 "use client";
 
-import { motion, useScroll, useTransform, type Variants } from "framer-motion";
-import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "framer-motion";
+import Image from "next/image";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  shouldUseBackgroundVideo,
+  shouldUseLogoVideo,
+} from "@/lib/device";
+import { useForceVideoPlay } from "@/lib/useForceVideoPlay";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 48 },
@@ -20,8 +31,24 @@ const fadeUp: Variants = {
 
 const keywords = ["motion art", "magic flow", "ai vibe"];
 
+const logoClassName = "logo-glow h-auto w-48 md:w-64 lg:w-72";
+
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const bgVideoRef = useRef<HTMLVideoElement>(null);
+  const logoVideoRef = useRef<HTMLVideoElement>(null);
+
+  const [logoIsVideo, setLogoIsVideo] = useState(false);
+  const [bgIsVideo, setBgIsVideo] = useState(false);
+
+  useLayoutEffect(() => {
+    setLogoIsVideo(shouldUseLogoVideo());
+    setBgIsVideo(shouldUseBackgroundVideo());
+  }, []);
+
+  useForceVideoPlay(bgVideoRef, bgIsVideo);
+  useForceVideoPlay(logoVideoRef, logoIsVideo);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -32,7 +59,9 @@ export default function Hero() {
   const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
 
   const scrollToNext = () => {
-    document.getElementById("next-section")?.scrollIntoView({ behavior: "smooth" });
+    document
+      .getElementById("next-section")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -45,16 +74,26 @@ export default function Hero() {
         style={{ scale: videoScale }}
         className="absolute inset-0"
       >
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="h-full w-full object-cover"
-          aria-hidden="true"
-        >
-          <source src="/assets/oueno-vibe-hero.webm" type="video/webm" />
-        </video>
+        {bgIsVideo ? (
+          <video
+            ref={bgVideoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            controls={false}
+            disablePictureInPicture
+            disableRemotePlayback
+            className="hero-video h-full w-full object-cover"
+            aria-hidden="true"
+          >
+            <source src="/assets/oueno-vibe-hero.mp4" type="video/mp4" />
+            <source src="/assets/oueno-vibe-hero.webm" type="video/webm" />
+          </video>
+        ) : (
+          <div className="hero-bg-fallback h-full w-full" aria-hidden="true" />
+        )}
       </motion.div>
 
       <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/50 to-black/85" />
@@ -72,16 +111,32 @@ export default function Hero() {
         variants={fadeUp}
         className="fixed top-6 left-1/2 z-50 -translate-x-1/2 md:top-8"
       >
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-label="OUENO"
-          className="logo-glow h-auto w-48 md:w-64 lg:w-72"
-        >
-          <source src="/assets/oueno-logo.webm" type="video/webm" />
-        </video>
+        {logoIsVideo ? (
+          <video
+            ref={logoVideoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            controls={false}
+            disablePictureInPicture
+            disableRemotePlayback
+            aria-label="OUENO"
+            className={cn("hero-video", logoClassName)}
+          >
+            <source src="/assets/oueno-logo.webm" type="video/webm" />
+          </video>
+        ) : (
+          <Image
+            src="/assets/oueno_logo.png"
+            alt="OUENO"
+            width={280}
+            height={120}
+            priority
+            className={cn("logo-fallback-animate", logoClassName)}
+          />
+        )}
       </motion.div>
 
       <motion.div

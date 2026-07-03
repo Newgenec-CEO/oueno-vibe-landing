@@ -66,6 +66,68 @@ body::before {
     drop-shadow(0 0 80px rgba(255, 0, 170, 0.1));
 }
 
+.hero-video {
+  pointer-events: none;
+  background: transparent;
+}
+
+.hero-video::-webkit-media-controls {
+  display: none !important;
+}
+
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}
+
+.hero-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+}
+
+.hero-bg-fallback {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(0, 240, 255, 0.08), transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(255, 0, 170, 0.06), transparent 50%),
+    var(--bg-primary);
+  animation: hero-bg-drift 12s ease-in-out infinite alternate;
+}
+
+.logo-fallback-animate {
+  animation:
+    logo-glow-pulse 3s ease-in-out infinite,
+    logo-color-shift 6s ease-in-out infinite;
+}
+
+@keyframes logo-glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 30px rgba(0, 240, 255, 0.12))
+      drop-shadow(0 0 60px rgba(255, 0, 170, 0.08));
+  }
+  50% {
+    filter: drop-shadow(0 0 50px rgba(0, 240, 255, 0.25))
+      drop-shadow(0 0 90px rgba(255, 0, 170, 0.15));
+  }
+}
+
+@keyframes logo-color-shift {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes hero-bg-drift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
 .cta-glow {
   box-shadow:
     0 0 20px rgba(0, 240, 255, 0.15),

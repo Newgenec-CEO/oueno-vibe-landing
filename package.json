@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build",
+    "postbuild": "node -e \"console.log('\\n✓ Build completed successfully. Run: npm run start')\"",
     "start": "next start",
     "lint": "eslint"
   },

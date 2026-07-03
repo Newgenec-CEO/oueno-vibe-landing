@@ -73,3 +73,39 @@ Structured log of all project changes for AI context continuity.
 |------|--------|-------|
 | `components/sections/Hero.tsx` | Modified | `absolute` → `fixed`, `z-20` → `z-50` |
 | `CONTEXT_AI.md` | Modified | This log entry |
+
+---
+
+## 2026-07-02 — Mobile video autoplay & iOS logo fallback
+
+**What was done:**
+- Added forced video playback via `useForceVideoPlay` hook (muted, playsinline, retry on visibility/touch)
+- Hidden native WebKit play buttons via CSS + `controls={false}`
+- iOS/Safari logo fallback: static PNG + CSS glow/color-shift animation (WebM alpha unsupported)
+- iOS background: gradient fallback when WebM unavailable; MP4 source added for future `oueno-vibe-hero.mp4`
+- Device detection utilities in `lib/device.ts`
+
+**Files created / modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `components/sections/Hero.tsx` | Modified | Conditional video/PNG, refs, all video attrs |
+| `lib/device.ts` | Created | iOS/Safari/WebM detection |
+| `lib/useForceVideoPlay.ts` | Created | Force autoplay hook |
+| `app/globals.css` | Modified | `.hero-video`, `.logo-fallback-animate`, `.hero-bg-fallback` |
+| `CONTEXT_AI.md` | Modified | This log entry |
+
+---
+
+## 2026-07-03 — npm scripts verification
+
+**What was done:**
+- Verified `npm run build` exits with code 0 (success)
+- Verified `npm run dev` starts on http://localhost:3000 (HTTP 200)
+- Identified `npm run start` failure: port 3000 busy when dev server is running
+- Added `postbuild` script with explicit success message
+
+**Files modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `package.json` | Modified | `postbuild` success log |
+| `CONTEXT_AI.md` | Modified | This log entry |

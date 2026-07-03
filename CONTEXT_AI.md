@@ -243,3 +243,27 @@ Structured log of all project changes for AI context continuity.
 3. Test direct URLs after deploy:
    - `https://<domain>/assets/oueno-vibe-hero.webm`
    - `https://<domain>/assets/oueno-logo.webm`
+
+---
+
+## 2026-07-03 — Fix video request storm (1500+ requests)
+
+**Problem:**
+- `useForceVideoPlay` called `video.load()` on every retry when `readyState` was low
+- `scroll` listener fired continuously via Lenis smooth scroll (~every frame)
+- `error` handler retried infinitely → thousands of 206 requests to `oueno-vibe-hero.webm`
+- Page hung on Vercel production
+
+**What was done:**
+- Removed `scroll` listener entirely
+- Removed `video.load()` from normal play path — only reload once on fatal media error
+- Added throttle: min 1.5s between play attempts
+- Added caps: max 8 play attempts, max 1 error reload, then `gaveUp`
+- Stop gesture listeners once video is playing
+- Wait for `HAVE_FUTURE_DATA` before calling `play()` instead of forcing reload
+
+**Files modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `lib/useForceVideoPlay.ts` | Rewritten | No request storm, bounded retries |
+| `CONTEXT_AI.md` | Modified | This log entry |

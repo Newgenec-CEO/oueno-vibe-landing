@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import ClientProviders from "@/components/ClientProviders";
+import StickyLogo from "@/components/StickyLogo";
 import "./globals.css";
 
 const inter = Inter({
@@ -48,6 +49,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-bg-primary text-text-primary">
+        <StickyLogo />
         <ClientProviders>{children}</ClientProviders>
       </body>
     </html>

@@ -69,18 +69,55 @@ body::before {
 .hero-video {
   pointer-events: none;
   background: transparent;
+  -webkit-touch-callout: none;
 }
 
 .hero-video::-webkit-media-controls {
   display: none !important;
+  opacity: 0 !important;
 }
 
 .hero-video::-webkit-media-controls-start-playback-button {
   display: none !important;
+  -webkit-appearance: none;
 }
 
 .hero-video::-webkit-media-controls-overlay-play-button {
   display: none !important;
+}
+
+.hero-video::-webkit-media-controls-panel {
+  display: none !important;
+}
+
+.hero-video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+.sticky-logo {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  z-index: 10000;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .sticky-logo {
+    top: 2rem;
+  }
+}
+
+.hero-logo-video {
+  display: block;
+  object-fit: contain;
+  background: transparent;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hero-logo-video {
+    mix-blend-mode: screen;
+  }
 }
 
 .hero-bg-fallback {

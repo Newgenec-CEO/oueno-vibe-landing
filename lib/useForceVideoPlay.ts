@@ -6,9 +6,14 @@ function prepareVideo(video: HTMLVideoElement) {
   video.muted = true;
   video.defaultMuted = true;
   video.playsInline = true;
+  video.autoplay = true;
+  video.loop = true;
+  video.controls = false;
+  video.setAttribute("muted", "");
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "");
-  video.controls = false;
+  video.setAttribute("x-webkit-airplay", "deny");
+  video.removeAttribute("controls");
 }
 
 async function tryPlay(video: HTMLVideoElement) {
@@ -18,6 +23,8 @@ async function tryPlay(video: HTMLVideoElement) {
     video.load();
   }
 
+  if (!video.paused) return;
+
   try {
     await video.play();
   } catch {
@@ -25,13 +32,8 @@ async function tryPlay(video: HTMLVideoElement) {
   }
 }
 
-export function useForceVideoPlay(
-  ref: RefObject<HTMLVideoElement | null>,
-  enabled: boolean,
-) {
+export function useForceVideoPlay(ref: RefObject<HTMLVideoElement | null>) {
   useEffect(() => {
-    if (!enabled) return;
-
     const video = ref.current;
     if (!video) return;
 
@@ -41,18 +43,32 @@ export function useForceVideoPlay(
 
     play();
 
-    video.addEventListener("loadeddata", play);
-    video.addEventListener("canplay", play);
+    const mediaEvents = [
+      "loadedmetadata",
+      "loadeddata",
+      "canplay",
+      "canplaythrough",
+    ] as const;
+
+    mediaEvents.forEach((event) => video.addEventListener(event, play));
+
     document.addEventListener("visibilitychange", play);
     window.addEventListener("pageshow", play);
-    window.addEventListener("touchstart", play, { once: true, passive: true });
-    window.addEventListener("click", play, { once: true });
+    window.addEventListener("scroll", play, { passive: true });
+    window.addEventListener("touchstart", play, { passive: true });
+    window.addEventListener("touchend", play, { passive: true });
+    window.addEventListener("pointerdown", play, { passive: true });
+    window.addEventListener("click", play);
 
     return () => {
-      video.removeEventListener("loadeddata", play);
-      video.removeEventListener("canplay", play);
+      mediaEvents.forEach((event) => video.removeEventListener(event, play));
       document.removeEventListener("visibilitychange", play);
       window.removeEventListener("pageshow", play);
+      window.removeEventListener("scroll", play);
+      window.removeEventListener("touchstart", play);
+      window.removeEventListener("touchend", play);
+      window.removeEventListener("pointerdown", play);
+      window.removeEventListener("click", play);
     };
-  }, [enabled, ref]);
+  }, [ref]);
 }

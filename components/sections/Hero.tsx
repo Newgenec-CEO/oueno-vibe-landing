@@ -6,14 +6,9 @@ import {
   useTransform,
   type Variants,
 } from "framer-motion";
-import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import {
-  shouldUseBackgroundVideo,
-  shouldUseLogoVideo,
-} from "@/lib/device";
 import { useForceVideoPlay } from "@/lib/useForceVideoPlay";
 
 const fadeUp: Variants = {
@@ -31,23 +26,22 @@ const fadeUp: Variants = {
 
 const keywords = ["motion art", "magic flow", "ai vibe"];
 
-const logoClassName = "logo-glow h-auto w-48 md:w-64 lg:w-72";
+const videoProps = {
+  autoPlay: true,
+  muted: true,
+  loop: true,
+  playsInline: true,
+  preload: "auto" as const,
+  controls: false,
+  disablePictureInPicture: true,
+  disableRemotePlayback: true,
+};
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const bgVideoRef = useRef<HTMLVideoElement>(null);
-  const logoVideoRef = useRef<HTMLVideoElement>(null);
 
-  const [logoIsVideo, setLogoIsVideo] = useState(false);
-  const [bgIsVideo, setBgIsVideo] = useState(false);
-
-  useLayoutEffect(() => {
-    setLogoIsVideo(shouldUseLogoVideo());
-    setBgIsVideo(shouldUseBackgroundVideo());
-  }, []);
-
-  useForceVideoPlay(bgVideoRef, bgIsVideo);
-  useForceVideoPlay(logoVideoRef, logoIsVideo);
+  useForceVideoPlay(bgVideoRef);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -74,26 +68,16 @@ export default function Hero() {
         style={{ scale: videoScale }}
         className="absolute inset-0"
       >
-        {bgIsVideo ? (
-          <video
-            ref={bgVideoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            controls={false}
-            disablePictureInPicture
-            disableRemotePlayback
-            className="hero-video h-full w-full object-cover"
-            aria-hidden="true"
-          >
-            <source src="/assets/oueno-vibe-hero.mp4" type="video/mp4" />
-            <source src="/assets/oueno-vibe-hero.webm" type="video/webm" />
-          </video>
-        ) : (
-          <div className="hero-bg-fallback h-full w-full" aria-hidden="true" />
-        )}
+        <video
+          ref={bgVideoRef}
+          {...videoProps}
+          className="hero-video h-full w-full object-cover"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/assets/oueno-vibe-hero.mp4" type="video/mp4" />
+          <source src="/assets/oueno-vibe-hero.webm" type="video/webm" />
+        </video>
       </motion.div>
 
       <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/50 to-black/85" />
@@ -103,41 +87,6 @@ export default function Hero() {
         <div className="absolute top-1/4 -left-32 h-96 w-96 rounded-full bg-accent-cyan/5 blur-[120px]" />
         <div className="absolute right-0 bottom-1/4 h-80 w-80 rounded-full bg-accent-magenta/5 blur-[100px]" />
       </div>
-
-      <motion.div
-        custom={0}
-        initial="hidden"
-        animate="visible"
-        variants={fadeUp}
-        className="fixed top-6 left-1/2 z-50 -translate-x-1/2 md:top-8"
-      >
-        {logoIsVideo ? (
-          <video
-            ref={logoVideoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            controls={false}
-            disablePictureInPicture
-            disableRemotePlayback
-            aria-label="OUENO"
-            className={cn("hero-video", logoClassName)}
-          >
-            <source src="/assets/oueno-logo.webm" type="video/webm" />
-          </video>
-        ) : (
-          <Image
-            src="/assets/oueno_logo.png"
-            alt="OUENO"
-            width={280}
-            height={120}
-            priority
-            className={cn("logo-fallback-animate", logoClassName)}
-          />
-        )}
-      </motion.div>
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}

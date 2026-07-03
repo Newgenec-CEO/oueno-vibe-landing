@@ -109,3 +109,41 @@ Structured log of all project changes for AI context continuity.
 |------|--------|-------|
 | `package.json` | Modified | `postbuild` success log |
 | `CONTEXT_AI.md` | Modified | This log entry |
+
+---
+
+## 2026-07-03 — Hero: WebM logo on mobile + video autoplay fix
+
+**What was done:**
+- Removed PNG logo fallback — `oueno-logo.webm` used on all devices including mobile
+- Background video always rendered (no gradient fallback), MP4 + WebM sources
+- Enhanced `useForceVideoPlay`: retry on scroll, touch, pointer, visibility events
+- Added `.hero-logo-video` styles for transparency; `mix-blend-mode: screen` on touch devices
+- Extended WebKit CSS to hide native play buttons
+
+**Files modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `components/sections/Hero.tsx` | Modified | Always WebM logo + bg video, shared videoProps |
+| `lib/useForceVideoPlay.ts` | Modified | Stronger autoplay retry logic |
+| `app/globals.css` | Modified | Logo transparency + media controls hiding |
+| `CONTEXT_AI.md` | Modified | This log entry |
+
+---
+
+## 2026-07-03 — Sticky logo across entire landing
+
+**What was done:**
+- Extracted logo into `StickyLogo` component, mounted in `layout.tsx` outside Lenis scroll wrapper
+- Fixed logo disappearing on scroll (Lenis `transform` broke `position: fixed` inside Hero)
+- Logo now stays fixed at top center across all sections on mobile and desktop
+- Removed logo markup from `Hero.tsx` — Hero content unchanged
+
+**Files created / modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `components/StickyLogo.tsx` | Created | WebM logo, `useForceVideoPlay`, fixed positioning |
+| `app/layout.tsx` | Modified | `<StickyLogo />` before `<ClientProviders>` |
+| `components/sections/Hero.tsx` | Modified | Logo block removed |
+| `app/globals.css` | Modified | `.sticky-logo` fixed styles, z-index 10000 |
+| `CONTEXT_AI.md` | Modified | This log entry |

@@ -100,6 +100,8 @@ body::before {
   left: 50%;
   z-index: 10000;
   transform: translateX(-50%);
+  background: transparent;
+  isolation: isolate;
 }
 
 @media (min-width: 768px) {
@@ -112,11 +114,20 @@ body::before {
   display: block;
   object-fit: contain;
   background: transparent;
+  -webkit-background-composite: clear;
 }
 
 @media (hover: none) and (pointer: coarse) {
   .hero-logo-video {
     mix-blend-mode: screen;
+  }
+
+  @supports (-webkit-touch-callout: none) {
+    .hero-logo-video {
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 40px rgba(0, 240, 255, 0.15))
+        drop-shadow(0 0 80px rgba(255, 0, 170, 0.1));
+    }
   }
 }
 

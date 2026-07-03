@@ -9,7 +9,9 @@ import {
 import { useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ASSETS } from "@/lib/assets";
 import { useForceVideoPlay } from "@/lib/useForceVideoPlay";
+import { VIDEO_PROPS } from "@/lib/video";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 48 },
@@ -25,17 +27,6 @@ const fadeUp: Variants = {
 };
 
 const keywords = ["motion art", "magic flow", "ai vibe"];
-
-const videoProps = {
-  autoPlay: true,
-  muted: true,
-  loop: true,
-  playsInline: true,
-  preload: "auto" as const,
-  controls: false,
-  disablePictureInPicture: true,
-  disableRemotePlayback: true,
-};
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -70,14 +61,12 @@ export default function Hero() {
       >
         <video
           ref={bgVideoRef}
-          {...videoProps}
+          src={ASSETS.heroVideo}
+          {...VIDEO_PROPS}
           className="hero-video h-full w-full object-cover"
           aria-hidden="true"
           tabIndex={-1}
-        >
-          <source src="/assets/oueno-vibe-hero.mp4" type="video/mp4" />
-          <source src="/assets/oueno-vibe-hero.webm" type="video/webm" />
-        </video>
+        />
       </motion.div>
 
       <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/50 to-black/85" />

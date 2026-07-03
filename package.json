@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
+    "prebuild": "node -e \"const fs=require('fs');const assets=['public/assets/oueno-vibe-hero.webm','public/assets/oueno-logo.webm'];assets.forEach((f)=>{if(!fs.existsSync(f))throw new Error('Missing asset: '+f)});console.log('✓ WebM assets verified')\"",
     "build": "next build",
     "postbuild": "node -e \"console.log('\\n✓ Build completed successfully. Run: npm run start')\"",
     "start": "next start",

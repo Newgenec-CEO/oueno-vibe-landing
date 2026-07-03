@@ -147,3 +147,99 @@ Structured log of all project changes for AI context continuity.
 | `components/sections/Hero.tsx` | Modified | Logo block removed |
 | `app/globals.css` | Modified | `.sticky-logo` fixed styles, z-index 10000 |
 | `CONTEXT_AI.md` | Modified | This log entry |
+
+---
+
+## 2026-07-03 — WebM-only video sources
+
+**What was done:**
+- Removed MP4 source from Hero background video — only `oueno-vibe-hero.webm`
+- Logo already uses only `oueno-logo.webm` via `StickyLogo`
+
+**Files modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `components/sections/Hero.tsx` | Modified | Removed `oueno-vibe-hero.mp4` source |
+| `CONTEXT_AI.md` | Modified | This log entry |
+
+---
+
+## 2026-07-03 — WebM-only assets + Vercel 404 fix
+
+**What was done:**
+- Removed all MP4 references from code (`lib/device.ts` deleted — unused, contained `canPlayMP4`)
+- Centralized WebM paths in `lib/assets.ts`
+- Video elements use direct `src` attribute (more reliable on Vercel than nested `<source>`)
+- Added `vercel.json` + `next.config.ts` headers: `Content-Type: video/webm`, caching, `Accept-Ranges`
+
+**Files created / modified / deleted:**
+| File | Action | Notes |
+|------|--------|-------|
+| `lib/assets.ts` | Created | Single source of truth for WebM paths |
+| `vercel.json` | Created | Vercel static headers for `/assets/*.webm` |
+| `next.config.ts` | Modified | Matching headers for dev + prod |
+| `components/sections/Hero.tsx` | Modified | `src={ASSETS.heroVideo}` |
+| `components/StickyLogo.tsx` | Modified | `src={ASSETS.logoVideo}` |
+| `lib/device.ts` | Deleted | Unused, contained MP4 logic |
+| `CONTEXT_AI.md` | Modified | This log entry |
+
+**Vercel deploy check:**
+- Ensure `public/assets/oueno-vibe-hero.webm` and `oueno-logo.webm` are committed to git
+- After deploy, verify: `https://<your-domain>/assets/oueno-vibe-hero.webm`
+
+---
+
+## 2026-07-03 — iPhone video autoplay + asset path audit
+
+**What was done:**
+- Verified `public/assets` filenames match `lib/assets.ts` paths (WebM only, no MP4 in code)
+- Enhanced `useForceVideoPlay`: IntersectionObserver, gesture retry, `video.play()` error handling
+- Extracted shared `VIDEO_PROPS` to `lib/video.ts`
+- Improved logo transparency CSS for iOS (`mix-blend-mode: screen`, transparent wrapper)
+
+**Files created / modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `lib/video.ts` | Created | Shared autoplay video attributes |
+| `lib/useForceVideoPlay.ts` | Modified | IO + DOMException handling + gesture unlock |
+| `components/sections/Hero.tsx` | Modified | Uses `VIDEO_PROPS` + `ASSETS.heroVideo` |
+| `components/StickyLogo.tsx` | Modified | Uses `VIDEO_PROPS` + `ASSETS.logoVideo` |
+| `app/globals.css` | Modified | `.sticky-logo` + iOS logo transparency |
+| `CONTEXT_AI.md` | Modified | This log entry |
+
+**Asset paths (verified):**
+| File | Path in code |
+|------|-------------|
+| `oueno-vibe-hero.webm` | `/assets/oueno-vibe-hero.webm` |
+| `oueno-logo.webm` | `/assets/oueno-logo.webm` |
+
+**iPhone note:** iOS WebKit may not decode WebM — JS autoplay logic runs, but playback depends on browser codec support.
+
+---
+
+## 2026-07-03 — MP4 audit + Vercel 404 hardening
+
+**Audit results:**
+- No `.mp4` references in `.ts`, `.tsx`, `.js`, `.json` code files
+- WebM assets tracked in git: `oueno-vibe-hero.webm`, `oueno-logo.webm`
+- Paths in `lib/assets.ts` match filenames in `public/assets/`
+
+**What was done:**
+- Fixed `next.config.ts` headers pattern: `/assets/:path*` (valid Next.js syntax)
+- Added `.gitattributes` — `*.webm binary` (prevents git line-ending corruption)
+- Added `prebuild` script — fails build if WebM assets missing from `public/assets`
+
+**Files modified:**
+| File | Action | Notes |
+|------|--------|-------|
+| `next.config.ts` | Modified | Fixed headers `source` pattern |
+| `.gitattributes` | Created | Binary marking for webm/png |
+| `package.json` | Modified | `prebuild` asset verification |
+| `CONTEXT_AI.md` | Modified | This log entry |
+
+**Vercel 404 checklist:**
+1. `git ls-files public/assets/*.webm` — both files must appear
+2. Push to GitHub → redeploy on Vercel
+3. Test direct URLs after deploy:
+   - `https://<domain>/assets/oueno-vibe-hero.webm`
+   - `https://<domain>/assets/oueno-logo.webm`
